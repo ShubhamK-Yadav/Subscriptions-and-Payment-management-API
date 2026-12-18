@@ -28,7 +28,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     body = response.parsed_body
     assert_response :success
-    assert_equal ["email_address", "id"], body.keys.sort
-    assert_not_equal ["email_address", "password_digest"], body.keys.sort
+    assert_equal [ "email_address", "id" ], body.keys.sort
+    assert_not_equal [ "email_address", "password_digest" ], body.keys.sort
   end
 end
