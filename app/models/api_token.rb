@@ -7,7 +7,7 @@ class ApiToken < ApplicationRecord
     digest = Digest::SHA256.hexdigest(raw_string)
 
     token = create!(user:, expires_at:, token_digest: digest)
-    [ raw_string, token ]
+    { "raw_string": raw_string, "token": token }
   end
 
   def expired?
